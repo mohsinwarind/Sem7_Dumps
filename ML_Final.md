@@ -367,7 +367,6 @@ This difference is a clear sign of **overfitting**:
 
 The slide therefore motivates trying a model that can control complexity. Ridge and Lasso, covered in Lecture 19, are such models.
 
-> **Slide-detail note:** The extracted slide text gives the qualitative comparison but does not provide a readable exact OLS training/test score pair for this example. No missing score is assumed here.
 
 ---
 
@@ -392,11 +391,7 @@ The lecture covers:
 
 Lecture 18 showed that ordinary linear regression can overfit, particularly when a dataset has many features or a complex feature representation.
 
-**Regularization** means explicitly restricting a model to reduce overfitting. In Ridge and Lasso, the prediction equation remains linear:
-
-$$
-\hat y=\mathbf{w}^{T}\mathbf{x}+b
-$$
+**Regularization** means explicitly restricting a model to reduce overfitting. In Ridge and Lasso, the prediction equation remains linear.
 
 What changes is the objective used to learn the coefficients. The model is asked to predict well while also keeping coefficients small.
 
@@ -408,11 +403,7 @@ A coefficient near zero means the corresponding feature has a relatively small i
 
 ### 2.1 What is Ridge Regression?
 
-Ridge regression is a linear regression model. It uses the same prediction formula as ordinary least squares:
-
-$$
-\hat y=\mathbf{w}^{T}\mathbf{x}+b
-$$
+Ridge regression is a linear regression model and uses the same prediction formula as ordinary least squares (see Lecture 18, section 2.1).
 
 However, Ridge does not choose coefficients only to fit the training data. It also tries to keep the magnitudes of the coefficients small.
 
@@ -922,50 +913,13 @@ A split is selected when it reduces the combined child-node error.
 
 ### 3.5 Confusion matrix and classification metrics
 
-For binary classification:
+Use the confusion matrix and metric definitions from Lecture 19, sections 3.1–3.6. They apply to decision-tree predictions as well.
 
-| | Predicted positive | Predicted negative |
-|---|---:|---:|
-| **Actual positive** | TP | FN |
-| **Actual negative** | FP | TN |
-
-$$
-Accuracy=\frac{TP+TN}{TP+TN+FP+FN}
-$$
-
-$$
-Precision=\frac{TP}{TP+FP}
-$$
-
-$$
-Recall=\frac{TP}{TP+FN}
-$$
-
-$$
-F1=2\cdot\frac{Precision\cdot Recall}{Precision+Recall}
-$$
-
-The ROC curve plots:
-
-$$
-TPR=\frac{TP}{TP+FN}
-\qquad
-FPR=\frac{FP}{FP+TN}
-$$
-
-AUC is the area under that curve. These metrics assess classification predictions; they are not the same as the impurity criterion used to choose a split.
+These metrics assess classification predictions; they are not the same as the impurity criterion used to choose a split.
 
 ### 3.6 Regression metrics
 
-For regression predictions:
-
-$$
-\boxed{RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}}
-$$
-
-$$
-\boxed{R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}}
-$$
+For regression predictions, use RMSE and $R^2$ as defined in Lecture 18, sections 3.3 and 3.5.
 
 Lower RMSE and higher $R^2$ generally indicate better regression performance on the same evaluation dataset.
 
@@ -1098,7 +1052,6 @@ print("Accuracy on test set: {:.3f}".format(
 
 The intended lesson is that restricting depth can reduce overfitting. A shallower tree may have lower training accuracy but can perform better on unseen data.
 
-> **Slide-detail note:** The uploaded slide provides the code for the depth-4 model but does not show a readable numerical output for its training and test accuracies. Those values are not invented here.
 
 ---
 
@@ -1701,48 +1654,11 @@ The lecture's outline lists the same evaluation measures used for individual cla
 
 ### 4.1 Classification metrics
 
-For binary classification:
-
-| | Predicted positive | Predicted negative |
-|---|---:|---:|
-| Actual positive | True Positive (TP) | False Negative (FN) |
-| Actual negative | False Positive (FP) | True Negative (TN) |
-
-$$
-Accuracy=\frac{TP+TN}{TP+TN+FP+FN}
-$$
-
-$$
-Precision=\frac{TP}{TP+FP}
-$$
-
-$$
-Recall=\frac{TP}{TP+FN}
-$$
-
-$$
-F1=2\cdot\frac{Precision\cdot Recall}{Precision+Recall}
-$$
-
-- **Precision:** how many predicted positives are truly positive.
-- **Recall:** how many actual positives the model successfully finds.
-- **F1:** harmonic mean of precision and recall.
-- **ROC curve:** plots true-positive rate against false-positive rate at different thresholds.
-- **AUC:** area under the ROC curve; a larger value generally indicates better class separation.
-
-$$
-TPR=\frac{TP}{TP+FN},\qquad FPR=\frac{FP}{FP+TN}
-$$
+Random Forest uses the classification metrics defined in Lecture 19, sections 3.2–3.6. For their meanings and formulas, see that section.
 
 ### 4.2 Regression metrics
 
-$$
-RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
-$$
-
-$$
-R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}
-$$
+For regression, Random Forest uses RMSE and $R^2$, defined in Lecture 18, sections 3.3 and 3.5.
 
 Lower RMSE and higher $R^2$ generally indicate better performance when models are evaluated on the same dataset.
 
@@ -1821,15 +1737,7 @@ The exact training/test split and full code output are not legible in the extrac
 
 ### 8.1 Meaning
 
-Random forests can report feature importances, similar to a single decision tree.
-
-In common tree implementations, importance is based on the total weighted reduction in impurity contributed by splits using a feature, normalized so that the values sum to one:
-
-$$
-\boxed{\sum_{j=1}^{p} importance_j=1}
-$$
-
-A feature with importance 0 was not used to reduce impurity in the fitted trees. Larger values indicate greater contribution to the forest's split decisions.
+Random forests report feature importances using the same normalized impurity-reduction measure defined for decision trees in Lecture 20, section 7.1. The values aggregate each feature's contribution across the forest's trees.
 
 ### 8.2 Breast-cancer example
 
@@ -2224,44 +2132,11 @@ The lecture lists standard classification and regression metrics.
 
 ### Classification
 
-Confusion matrix:
-
-| | Predicted positive | Predicted negative |
-|---|---:|---:|
-| Actual positive | TP | FN |
-| Actual negative | FP | TN |
-
-$$
-Accuracy=\frac{TP+TN}{TP+TN+FP+FN}
-$$
-
-$$
-Precision=\frac{TP}{TP+FP}
-$$
-
-$$
-Recall=\frac{TP}{TP+FN}
-$$
-
-$$
-F1=2\frac{Precision\cdot Recall}{Precision+Recall}
-$$
-
-$$
-TPR=\frac{TP}{TP+FN},\qquad FPR=\frac{FP}{FP+TN}
-$$
-
-The ROC curve plots TPR against FPR. AUC summarizes the area under that curve.
+Use the classification metrics defined in Lecture 19, sections 3.2–3.6. For SVMs, the ROC curve likewise plots TPR against FPR, and AUC summarizes the area under that curve.
 
 ### Regression
 
-$$
-RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
-$$
-
-$$
-R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}
-$$
+Use RMSE and $R^2$, defined in Lecture 18, sections 3.3 and 3.5.
 
 ---
 
@@ -2417,17 +2292,7 @@ The slide notes that the relationship looks approximately linear when plotted on
 
 ### 10.2 Log transformation
 
-Let $P$ be the original price. Transform it using:
-
-$$
-z=\log(P)
-$$
-
-After predicting the transformed target, return to the original scale:
-
-$$
-\boxed{P=\exp(z)}
-$$
+The example uses the same log transformation and inverse described in Lecture 20, section 8.4: it predicts log price, then converts predictions back to the original price scale.
 
 The slides say that the models are trained using historical data up to 2000 and used to forecast later years. They compare a decision tree and linear regression and explain that a tree-based regressor cannot extrapolate beyond the training range.
 
@@ -2716,72 +2581,7 @@ This numerical example illustrates the sigmoid calculation; it is not a reported
 
 ## 4. Objective Function and Performance Metrics
 
-The lecture lists the same classification and regression metrics used in earlier lectures.
-
-### 4.1 Confusion matrix
-
-| | Predicted positive | Predicted negative |
-|---|---:|---:|
-| Actual positive | True Positive (TP) | False Negative (FN) |
-| Actual negative | False Positive (FP) | True Negative (TN) |
-
-### 4.2 Accuracy
-
-$$
-\boxed{Accuracy=\frac{TP+TN}{TP+TN+FP+FN}}
-$$
-
-Accuracy is the fraction of all observations classified correctly.
-
-### 4.3 Precision
-
-$$
-\boxed{Precision=\frac{TP}{TP+FP}}
-$$
-
-Precision answers: among observations predicted positive, how many were actually positive?
-
-### 4.4 Recall
-
-$$
-\boxed{Recall=\frac{TP}{TP+FN}}
-$$
-
-Recall answers: among all actual positive observations, how many did the model identify?
-
-### 4.5 F1 score
-
-$$
-\boxed{F1=2\cdot\frac{Precision\cdot Recall}{Precision+Recall}}
-$$
-
-F1 balances precision and recall through their harmonic mean.
-
-### 4.6 ROC and AUC
-
-$$
-TPR=\frac{TP}{TP+FN}
-$$
-
-$$
-FPR=\frac{FP}{FP+TN}
-$$
-
-The ROC curve plots TPR against FPR at different thresholds. AUC is the area under the ROC curve.
-
-### 4.7 Regression metrics listed in the slides
-
-Although logistic regression is a classification model, the lecture outline also repeats the regression metrics used in the course:
-
-$$
-RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
-$$
-
-$$
-R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}
-$$
-
-These are for regression tasks, not the usual primary metrics for logistic classification.
+The lecture lists the classification metrics defined in Lecture 19, sections 3.1–3.6; those definitions apply to logistic regression as well. Its outline also lists RMSE and $R^2$ (defined in Lecture 18, sections 3.3 and 3.5), but these are regression metrics rather than the usual measures for logistic classification.
 
 ---
 
@@ -2978,17 +2778,7 @@ The slides describe historical RAM prices:
 - price per megabyte as the target;
 - a logarithmic y-axis.
 
-A log transformation is used:
-
-$$
-z=\log(P)
-$$
-
-After predicting $z$, return to the original scale:
-
-$$
-P=e^z
-$$
+The log transformation and its inverse are the same as those described in Lecture 20, section 8.4.
 
 The visible code/results are not preserved in the extracted slide text. The slides say that predictions are visualized over the whole dataset, but quantitative evaluation should use the test data only.
 
@@ -4007,16 +3797,18 @@ entries are zero (apart from numerical precision).
 
 The covariance matrix describes how features vary together.
 
-For two centered features (X_1) and (X_2), covariance is:
-
-$$ \operatorname{Cov}(X_1,X_2) = \frac{1}{n-1}
-\sum_{i=1}^{n}
-(x_{i1}-\bar{x}_1)(x_{i2}-\bar{x}_2) $$
-
-The covariance matrix for two features is:
+For two centered features, $X_1$ and $X_2$, covariance is:
 
 $$
-C=
+\operatorname{Cov}(X_1,X_2) = \frac{1}{n-1}
+\sum_{i=1}^{n}
+(x_{i1}-\bar{x}_1)(x_{i2}-\bar{x}_2)
+$$
+
+The covariance matrix for the two features is:
+
+$$
+C =
 \begin{bmatrix}
 \operatorname{Var}(X_1) & \operatorname{Cov}(X_1,X_2)\\
 \operatorname{Cov}(X_2,X_1) & \operatorname{Var}(X_2)
