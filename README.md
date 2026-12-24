@@ -6,3 +6,5 @@ Please fix any error or missing data by cloning this repo and creating a pull re
 1 - [Numerical Analysis-Final](numerical_postmid.md)
 
 2 - [Compiler Construction-Final](compiler_postmid.md)
+
+3 - [Machine Learning-Final](ML_Final.md)
