@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" role="img" aria-labelledby="title desc">
+  <title id="title">Example structure of a decision tree</title>
+  <desc id="desc">A root feature test branches to a class leaf or a second test with two class leaves.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203047; }
+      .edge { stroke: #64748b; stroke-width: 3; fill: none; }
+      .test { fill: #dbeafe; stroke: #2563eb; stroke-width: 2; }
+      .leafA { fill: #dcfce7; stroke: #16a34a; stroke-width: 2; }
+      .leafB { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+      .leafC { fill: #fce7f3; stroke: #db2777; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="820" height="470" rx="18" fill="#f8fafc"/>
+  <text x="410" y="40" text-anchor="middle" font-size="24" font-weight="700">A decision tree is a sequence of feature tests</text>
+  <path class="edge" d="M410 125 L240 220 M410 125 L580 220 M580 285 L480 365 M580 285 L685 365"/>
+  <rect x="310" y="75" width="200" height="58" rx="12" class="test"/>
+  <text x="410" y="111" text-anchor="middle" font-size="19" font-weight="700">x₁ ≤ t₁?</text>
+  <rect x="145" y="210" width="190" height="58" rx="12" class="leafA"/>
+  <text x="240" y="246" text-anchor="middle" font-size="18" font-weight="700">Predict Class A</text>
+  <rect x="480" y="210" width="200" height="75" rx="12" class="test"/>
+  <text x="580" y="242" text-anchor="middle" font-size="18" font-weight="700">x₂ ≤ t₂?</text>
+  <text x="580" y="265" text-anchor="middle" font-size="13">another feature test</text>
+  <rect x="390" y="355" width="180" height="58" rx="12" class="leafB"/>
+  <text x="480" y="391" text-anchor="middle" font-size="18" font-weight="700">Predict Class B</text>
+  <rect x="595" y="355" width="180" height="58" rx="12" class="leafC"/>
+  <text x="685" y="391" text-anchor="middle" font-size="18" font-weight="700">Predict Class C</text>
+  <text x="300" y="174" font-size="15">yes</text>
+  <text x="508" y="174" font-size="15">no</text>
+  <text x="493" y="327" font-size="15">yes</text>
+  <text x="655" y="327" font-size="15">no</text>
+  <text x="410" y="447" text-anchor="middle" font-size="15" fill="#475569">Each path ends at a leaf containing a class or numerical prediction.</text>
+</svg>

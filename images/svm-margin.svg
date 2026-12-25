@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" role="img" aria-labelledby="title desc">
+  <title id="title">Linear SVM decision boundary and support vectors</title>
+  <desc id="desc">Two classes are separated by a decision boundary with parallel margins; outlined points on the margins are support vectors.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203047; }
+      .axis { stroke: #64748b; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="820" height="470" rx="18" fill="#f8fafc"/>
+  <text x="410" y="38" text-anchor="middle" font-size="24" font-weight="700">SVM chooses a wide separating margin</text>
+  <line x1="110" y1="390" x2="735" y2="390" class="axis"/>
+  <line x1="120" y1="405" x2="120" y2="75" class="axis"/>
+  <text x="738" y="414" font-size="16">Feature 1</text>
+  <text x="78" y="82" font-size="16">Feature 2</text>
+  <line x1="150" y1="250" x2="650" y2="50" stroke="#94a3b8" stroke-width="3" stroke-dasharray="9 8"/>
+  <line x1="150" y1="300" x2="650" y2="100" stroke="#0f172a" stroke-width="4"/>
+  <line x1="150" y1="350" x2="650" y2="150" stroke="#94a3b8" stroke-width="3" stroke-dasharray="9 8"/>
+  <g fill="#2563eb">
+    <circle cx="190" cy="350" r="9"/><circle cx="240" cy="330" r="9"/><circle cx="285" cy="300" r="9"/>
+    <circle cx="330" cy="310" r="9"/><circle cx="365" cy="264" r="9"/>
+  </g>
+  <g fill="#f97316">
+    <circle cx="485" cy="116" r="9"/><circle cx="530" cy="120" r="9"/><circle cx="575" cy="100" r="9"/>
+    <circle cx="620" cy="80" r="9"/><circle cx="680" cy="70" r="9"/>
+  </g>
+  <circle cx="365" cy="264" r="15" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="485" cy="116" r="15" fill="none" stroke="#c2410c" stroke-width="3"/>
+  <text x="285" y="250" font-size="15" fill="#1d4ed8">support vector</text>
+  <text x="495" y="138" font-size="15" fill="#c2410c">support vector</text>
+  <text x="515" y="185" font-size="16" font-weight="700">decision boundary</text>
+  <text x="145" y="225" font-size="16" fill="#1d4ed8">Class -1</text>
+  <text x="650" y="190" font-size="16" fill="#c2410c">Class +1</text>
+  <text x="410" y="448" text-anchor="middle" font-size="15" fill="#475569">The nearest training points help determine the boundary and its margin.</text>
+</svg>

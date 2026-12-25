@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" role="img" aria-labelledby="title desc">
+  <title id="title">Logistic sigmoid maps a score to a probability</title>
+  <desc id="desc">An S-shaped sigmoid curve from probability zero to one, with score zero mapping to probability one half.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #203047; }
+    </style>
+  </defs>
+  <rect width="820" height="470" rx="18" fill="#f8fafc"/>
+  <text x="410" y="38" text-anchor="middle" font-size="24" font-weight="700">Logistic sigmoid: score to probability</text>
+  <line x1="120" y1="370" x2="735" y2="370" stroke="#475569" stroke-width="2"/>
+  <line x1="425" y1="405" x2="425" y2="80" stroke="#475569" stroke-width="2"/>
+  <line x1="120" y1="225" x2="735" y2="225" stroke="#94a3b8" stroke-dasharray="7 7" stroke-width="2"/>
+  <line x1="425" y1="370" x2="425" y2="225" stroke="#94a3b8" stroke-dasharray="5 6" stroke-width="2"/>
+  <path d="M130 350 C215 348 260 334 305 300 C356 261 382 225 425 225 C468 225 494 189 545 150 C590 116 635 102 725 100"
+        fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="425" cy="225" r="7" fill="#dc2626"/>
+  <text x="739" y="394" font-size="17">score z</text>
+  <text x="88" y="88" font-size="17">P(y=1 | x)</text>
+  <text x="84" y="105" font-size="14">1.0</text>
+  <text x="84" y="231" font-size="14">0.5</text>
+  <text x="90" y="372" font-size="14">0</text>
+  <text x="414" y="397" font-size="15">0</text>
+  <text x="705" y="220" font-size="15">0.5</text>
+  <text x="440" y="213" font-size="15" fill="#b91c1c">(0, 0.5)</text>
+  <text x="410" y="445" text-anchor="middle" font-size="15" fill="#475569">A threshold of 0.5 corresponds to a linear score z = 0.</text>
+</svg>

@@ -218,6 +218,39 @@ where:
 
 RSE estimates the standard deviation of the residual error after accounting for the fitted parameters. Unlike RMSE's denominator $n$, this form accounts for the degrees of freedom used to estimate the coefficients.
 
+Let's understand with an example.
+
+### **Example**
+
+Suppose you have a dataset containing 100 students, and you want to predict their exam scores using three predictors:
+
+| Variable     | Meaning     |
+| ------------ | ----------- |
+| Study hours  | Predictor 1 |
+| Attendance   | Predictor 2 |
+| Previous GPA | Predictor 3 |
+
+Here:
+
+- $n = 100$ (100 students)
+- $p = 3$ (3 predictors)
+- Intercept = 1 additional parameter.
+
+Therefore, the residual degrees of freedom are:
+
+$$
+n-p-1 = 100-3-1 = 96
+$$
+
+### **Why do we subtract&#x20;**`p + 1`**?**
+
+Because we use the observations to estimate:
+
+- `p` predictor coefficients.
+- `1` intercept coefficient.
+
+These estimated parameters consume degrees of freedom.
+
 ### 3.5 Coefficient of determination: $R^2$
 
 The **coefficient of determination**, also called **R-squared** or $R^2$, measures the proportion of variation in the target that is accounted for by the regression model.
@@ -247,6 +280,179 @@ Here, $\bar y$ is the mean of the observed target values.
 - The slides describe the usual range as 0 to 1; mathematically, test-set $R^2$ can be negative if the model performs worse than the mean baseline.
 
 The denominator $SS_{\mathrm{tot}}$ is proportional to the variance of $Y$.
+
+## **1. What does R-squared actually measure?**
+
+R-squared tells us:
+
+**How much of the variation in the actual target values can be explained by our regression model?**
+
+For example, suppose you want to predict students' exam scores based on their study hours.
+
+You collect data from five students and train a Linear Regression model.
+
+Your model produces predictions, but those predictions might not exactly match the students' actual exam scores.
+
+R-squared measures how well your model accounts for the differences in those actual scores.
+
+## **2. What does "observed" mean?**
+
+This is important!
+
+**Observed values are the actual values collected from your dataset.**
+
+They are not predictions made by your model.
+
+Consider this dataset:
+
+| Student | Study hours | Observed score (actual) | Predicted score |
+| ------- | ----------- | ----------------------- | --------------- |
+| A       | 2           | 50                      | 55              |
+| B       | 3           | 60                      | 62              |
+| C       | 4           | 70                      | 68              |
+| D       | 5           | 80                      | 78              |
+| E       | 6           | 90                      | 87              |
+
+Here:
+
+- Observed score ($y_i$): Actual exam score.
+- Predicted score ($\hat y_i$): Score estimated by the regression model.
+- Mean ($\bar y$): Average of all actual exam scores.
+
+The observed values are:
+
+$$
+y = [50,60,70,80,90]
+$$
+
+Their mean is:
+
+$$
+\bar y = \frac{50+60+70+80+90}{5}=70
+$$
+
+## **3. Understanding the R-squared formula**
+
+$$
+R^2=1-\frac{SS_{res}}{SS_{tot}}
+$$
+
+There are two important components.
+
+### **A. Residual Sum of Squares (SSres)**
+
+This measures how far your model's predictions are from the actual observed values.
+
+$$
+SS_{res}=\sum_{i=1}^{n}(y_i-\hat y_i)^2
+$$
+
+Let's calculate it using our example:
+
+| Student | Actual | Predicted | Difference | Squared difference |
+| ------- | ------ | --------- | ---------- | ------------------ |
+| A       | 50     | 55        | -5         | 25                 |
+| B       | 60     | 62        | -2         | 4                  |
+| C       | 70     | 68        | 2          | 4                  |
+| D       | 80     | 78        | 2          | 4                  |
+| E       | 90     | 87        | 3          | 9                  |
+
+Therefore:
+
+$$
+SS_{res}=25+4+4+4+9
+$$
+
+$$
+\boxed{SS_{res}=46}
+$$
+
+In simple words: This tells us how much prediction error remains in our model.
+
+### **B. Total Sum of Squares (SStot)**
+
+This measures how much the actual observed values vary around their mean.
+
+$$
+SS_{tot}=\sum_{i=1}^{n}(y_i-\bar y)^2
+$$
+
+Remember, our observed values were:
+
+$$
+[50,60,70,80,90]
+$$
+
+And their mean was 70.
+
+| Student | Actual score | Mean | Difference | Squared difference |
+| ------- | ------------ | ---- | ---------- | ------------------ |
+| A       | 50           | 70   | -20        | 400                |
+| B       | 60           | 70   | -10        | 100                |
+| C       | 70           | 70   | 0          | 0                  |
+| D       | 80           | 70   | 10         | 100                |
+| E       | 90           | 70   | 20         | 400                |
+
+Therefore:
+
+$$
+SS_{tot}=400+100+0+100+400
+$$
+
+$$
+\boxed{SS_{tot}=1000}
+$$
+
+In simple words: This tells us how much variation exists in the actual exam scores before using our regression model.
+
+## **4. Now calculate R-squared**
+
+We have:
+
+- $SS_{res}=46$
+- $SS_{tot}=1000$
+
+Substitute these values:
+
+$$
+R^2=1-\frac{46}{1000}
+$$
+
+$$
+R^2=1-0.046
+$$
+
+$$
+\boxed{R^2=0.954}
+$$
+
+R² = 95.4%
+
+This means our regression model accounts for 95.4% of the variation in the observed exam scores.
+
+The remaining 4.6% is not explained by the model.
+
+## **5. Understanding R-squared values**
+
+| R² value    | Interpretation                                                  |
+| ----------- | --------------------------------------------------------------- |
+| 1.0 (100%)  | Perfect fit                                                     |
+| 0.9 (90%)   | Very high explained variation                                   |
+| 0.7 (70%)   | 70% of variation explained                                      |
+| 0.5 (50%)   | 50% of variation explained                                      |
+| 0.0 (0%)    | No improvement over predicting the mean, in squared-error terms |
+| -0.2 (-20%) | Worse than predicting the mean                                  |
+
+One interesting point: R-squared can be negative on test data. This happens when your model makes worse predictions than simply predicting the average target value.
+
+**One important distinction for your exam:**
+
+| Metric      | What does it measure?                                 |
+| ----------- | ----------------------------------------------------- |
+| RSS / SSres | Total squared prediction errors                       |
+| RSE         | Estimated standard deviation of residual errors       |
+| RMSE        | Root mean squared prediction error                    |
+| R²          | Proportion of target variation explained by the model |
 
 **Use:** $R^2$ is particularly useful for explanatory uses of regression, where we want to assess how well the model fits the data.
 
@@ -366,7 +572,6 @@ This difference is a clear sign of **overfitting**:
 - the model's complexity is too high relative to the available data.
 
 The slide therefore motivates trying a model that can control complexity. Ridge and Lasso, covered in Lecture 19, are such models.
-
 
 ---
 
@@ -759,6 +964,10 @@ The goal is to reach the correct answer using a useful sequence of questions.
 
 For a classification tree, a leaf predicts a class. For a regression tree, a leaf predicts a numerical value.
 
+![A decision tree branching from feature tests to prediction leaves](images/decision-tree.svg)
+
+*Figure: Each internal node tests a feature; each path ends at a predicted class or value.*
+
 ---
 
 ## 2. Principle of a Decision Tree
@@ -817,99 +1026,573 @@ The Lecture 20 outline lists the following evaluation measures:
 
 The objective used to select tree splits is distinct from the final test-set performance metric. A classification tree chooses splits that make the resulting groups purer; a regression tree chooses splits that reduce variation in target values. The slide's objective-function section is a heading without readable formula text, so the standard equations below make the listed ideas explicit.
 
-### 3.1 Classification impurity: Gini impurity
+### 3.1 impurity
 
-A common decision-tree classification criterion is **Gini impurity**:
+1\. **Classification:** Predicting a category or class.
 
-$$
-\boxed{Gini=1-\sum_{k=1}^{K}p_k^2}
-$$
+- Example: Is a mango Healthy or Diseased?
+- Example: Is an email Spam or Not Spam?
 
-where:
-- $K$ is the number of classes;
-- $p_k$ is the proportion of observations belonging to class $k$ in the node.
+2\. **Regression:** Predicting a numerical value.
 
-Interpretation:
-- Gini $=0$ when a node contains only one class (a pure node);
-- larger values indicate a more mixed node.
+- Example: Predicting house prices.
+- Example: Predicting crop yield.
 
-For two equally represented classes:
+The important distinction is that classification trees try to create pure groups of classes, whereas regression trees try to create groups with similar numerical values.
 
-$$
-Gini=1-(0.5^2+0.5^2)=0.5
-$$
+## **1. Gini Impurity**
 
-For a node with 80% class A and 20% class B:
+### **What is impurity?**
 
-$$
-Gini=1-(0.8^2+0.2^2)=1-(0.64+0.04)=0.32
-$$
+Imagine you have a basket containing 10 mangoes:
 
-The second node is purer because its Gini impurity is lower.
+- 5 Healthy mangoes
+- 5 Diseased mangoes
 
-### 3.2 Classification impurity: Entropy
+If someone randomly picks a mango, there is uncertainty about its class.
 
-Another common criterion is **entropy**:
+Now imagine another basket:
 
-$$
-\boxed{H=-\sum_{k=1}^{K}p_k\log_2(p_k)}
-$$
+- 9 Healthy mangoes
+- 1 Diseased mango
 
-A pure node has entropy 0. Entropy is higher when classes are more evenly mixed.
+This basket is more predictable because most mangoes belong to the Healthy class.
 
-For two equally represented classes:
+**Gini impurity measures how mixed the classes are within a decision-tree node.**
+
+A node is simply a group of observations currently being considered by the decision tree.
+
+### **Formula**
 
 $$
-H=-(0.5\log_2 0.5+0.5\log_2 0.5)=1
+Gini=1-\sum_{k=1}^{K}p_k^2
 $$
 
-For a pure node with $p_1=1$, $p_2=0$:
+Where:
+
+- $K$ = Number of classes.
+- $p_k$ = Proportion of observations belonging to a particular class.
+
+### **Example 1: Equal distribution**
+
+Suppose a node contains 10 mangoes:
+
+| Class    | Count | Proportion |
+| -------- | ----- | ---------- |
+| Healthy  | 5     | 0.5        |
+| Diseased | 5     | 0.5        |
+
+Applying the formula:
 
 $$
-H=-(1\log_2 1+0\log_2 0)=0
+Gini=1-(0.5^2+0.5^2)
 $$
 
-The convention $0\log 0=0$ is used.
-
-### 3.3 Information gain / impurity reduction
-
-A split is useful when it reduces impurity. The weighted impurity after a split is:
-
 $$
-I_{\mathrm{after}}=
-\frac{N_L}{N}I(L)+\frac{N_R}{N}I(R)
+=1-(0.25+0.25)
 $$
 
-where:
-- $N$ is the number of samples in the parent node;
-- $N_L,N_R$ are the sample counts in the left and right child nodes;
-- $I(L),I(R)$ are the child impurities.
-
-The impurity reduction is:
-
 $$
-\boxed{\Delta I=I(\mathrm{parent})-I_{\mathrm{after}}}
+\boxed{Gini=0.5}
 $$
 
-A good split has a large positive reduction in impurity.
+This node has relatively high impurity because both classes are equally represented.
 
-### 3.4 Regression tree split criterion
+### **Example 2: Unequal distribution**
 
-For regression, the target is numerical. A common split criterion minimizes the weighted squared error / variance within the resulting child nodes.
+Now suppose we have:
 
-For a node with target values $y_1,\ldots,y_n$, the prediction at the leaf is commonly the mean:
-
-$$
-\boxed{\hat y_{\mathrm{leaf}}=\frac{1}{n}\sum_{i=1}^{n}y_i}
-$$
-
-The within-node squared error is:
+| Class    | Count | Proportion |
+| -------- | ----- | ---------- |
+| Healthy  | 8     | 0.8        |
+| Diseased | 2     | 0.2        |
 
 $$
-SSE_{\mathrm{node}}=\sum_{i=1}^{n}(y_i-\hat y_{\mathrm{leaf}})^2
+Gini=1-(0.8^2+0.2^2)
 $$
 
-A split is selected when it reduces the combined child-node error.
+$$
+=1-(0.64+0.04)
+$$
+
+$$
+\boxed{Gini=0.32}
+$$
+
+The impurity is now lower.
+
+### **Example 3: Pure node**
+
+Suppose all 10 mangoes are Healthy.
+
+$$
+Gini=1-(1^2+0^2)
+$$
+
+$$
+\boxed{Gini=0}
+$$
+
+There is no impurity because every observation belongs to the same class.
+
+Threshold 0.65
+
+Actual Positive
+
+Actual Negative
+
+| TPTrue positive  | 2 |
+| ---------------- | - |
+| FPFalse positive | 2 |
+| TNTrue negative  | 3 |
+| FNFalse negative | 3 |
+
+$\text{Precision}=\frac{TP}{TP+FP}=\frac{2}{2+2}=50\\%$
+
+$\text{Recall}=\frac{TP}{TP+FN}=\frac{2}{2+3}=40\\%$
+
+Threshold
+
+Give feedback
+
+**Remember:** Lower Gini impurity means a purer node. A Gini value of zero means a perfectly pure node.
+
+## **2. Entropy**
+
+Entropy is another way of measuring impurity or uncertainty in a decision-tree node.
+
+Think of it this way:
+
+- If all observations belong to one class, there is no uncertainty.
+- If observations are equally distributed across classes, uncertainty is higher.
+
+### **Formula**
+
+$$
+H=-\sum_{k=1}^{K}p_k\log_2(p_k)
+$$
+
+Where:
+
+- $H$ = Entropy.
+- $p_k$ = Proportion of observations in class $k$.
+- $\log_2$ = Logarithm with base 2.
+
+### **Example 1: Equal distribution**
+
+Suppose we have 10 mangoes:
+
+- 5 Healthy
+- 5 Diseased
+
+Therefore:
+
+$$
+H=-[0.5\log_2(0.5)+0.5\log_2(0.5)]
+$$
+
+We know:
+
+$$
+\log_2(0.5)=-1
+$$
+
+Therefore:
+
+$$
+H=-[0.5(-1)+0.5(-1)]
+$$
+
+$$
+\boxed{H=1}
+$$
+
+This represents maximum entropy for two classes.
+
+### **Example 2: Unequal distribution**
+
+Suppose we have:
+
+- 8 Healthy
+- 2 Diseased
+
+$$
+H=-[0.8\log_2(0.8)+0.2\log_2(0.2)]
+$$
+
+Using:
+
+$$
+\log_2(0.8)\approx-0.322
+$$
+
+$$
+\log_2(0.2)\approx-2.322
+$$
+
+Therefore:
+
+$$
+H=-[0.8(-0.322)+0.2(-2.322)]
+$$
+
+$$
+\boxed{H\approx0.722}
+$$
+
+Entropy has decreased because the node is now more dominated by one class.
+
+### **Example 3: Pure node**
+
+Suppose:
+
+- 10 Healthy
+- 0 Diseased
+
+$$
+H=-[1\log_2(1)+0\log_2(0)]
+$$
+
+Since $\log_2(1)=0$, and we use the convention $0\log(0)=0$:
+
+$$
+\boxed{H=0}
+$$
+
+**Remember:** Lower entropy means less uncertainty and a purer node.
+
+## **3. Information Gain / Impurity Reduction**
+
+Now comes the most important part: How does a decision tree decide where to split?
+
+Imagine you have 10 mangoes in one parent node:
+
+- 5 Healthy
+- 5 Diseased
+
+Its Gini impurity is 0.5.
+
+You want to divide these mangoes into two child nodes using some feature, such as leaf color.
+
+The decision tree evaluates whether this split makes the resulting groups purer.
+
+### **Understanding parent and child nodes**
+
+**Parent node**
+
+# **10 mangoes**
+
+5 Healthy + 5 Diseased
+
+Gini = 0.50
+
+Split using leaf color
+
+**Left child**
+
+# **5**
+
+5 Healthy, 0 Diseased
+
+Gini = 0
+
+**Right child**
+
+# **5**
+
+0 Healthy, 5 Diseased
+
+Gini = 0
+
+Illustrative split: each child contains only one class.
+
+Look what happened:
+
+- Before splitting: Gini = 0.5.
+- After splitting: Both child nodes have Gini = 0.
+
+This is an excellent split!
+
+### **Weighted impurity after splitting**
+
+We use:
+
+$$
+I_{\text{after}}= \frac{N_L}{N}I(L)+ \frac{N_R}{N}I(R)
+$$
+
+Where:
+
+- $N$ = Total observations in parent.
+- $N_L$ = Observations in left child.
+- $N_R$ = Observations in right child.
+- $I(L)$ = Impurity of left child.
+- $I(R)$ = Impurity of right child.
+
+In our example:
+
+$$
+I_{\text{after}}= \frac{5}{10}(0)+\frac{5}{10}(0)
+$$
+
+$$
+\boxed{I_{\text{after}}=0}
+$$
+
+### **Calculate impurity reduction**
+
+$$
+\Delta I=I(\text{parent})-I(\text{after})
+$$
+
+$$
+=0.5-0
+$$
+
+$$
+\boxed{\Delta I=0.5}
+$$
+
+This means the split completely eliminated the parent node's impurity.
+
+### **What if the split is not perfect?**
+
+Suppose the children contain:
+
+| Node        | Healthy | Diseased | Gini |
+| ----------- | ------- | -------- | ---- |
+| Parent      | 5       | 5        | 0.50 |
+| Left child  | 4       | 1        | 0.32 |
+| Right child | 1       | 4        | 0.32 |
+
+Weighted impurity:
+
+$$
+I_{\text{after}}= \frac{5}{10}(0.32)+ \frac{5}{10}(0.32)
+$$
+
+$$
+=0.32
+$$
+
+Impurity reduction:
+
+$$
+\Delta I=0.50-0.32
+$$
+
+$$
+\boxed{\Delta I=0.18}
+$$
+
+The split is useful, but not as good as the previous one.
+
+**Important:** A decision tree evaluates possible splits and generally prefers the split that produces the greatest impurity reduction.
+
+The same principle applies when using entropy instead of Gini impurity.
+
+For entropy, impurity reduction is commonly called **Information Gain**.
+
+$$
+IG=H(\text{parent})-H(\text{after})
+$$
+
+## **4. Regression Tree Split Criterion**
+
+So far, we have discussed classification trees, where the target is categorical.
+
+Now let's understand what happens when the target is numerical.
+
+For example, suppose we want to predict mango production in kilograms based on rainfall, temperature, and soil conditions.
+
+Our target values might be:
+
+$$
+Y=[10,12,14,30,32,34]
+$$
+
+These are numerical values, not categories.
+
+Therefore, Gini impurity and entropy are not suitable criteria here.
+
+Instead, regression trees commonly use **Mean Squared Error (MSE) or Sum of Squared Errors (SSE)** to evaluate splits.
+
+### **A. Leaf prediction (mean)**
+
+First, understand what a leaf node does.
+
+A leaf node is the final node of a decision tree. It produces the prediction.
+
+For regression, the prediction is generally the average of all target values inside that leaf.
+
+Formula:
+
+$$
+\hat y_{\text{leaf}}=\frac{1}{n}\sum_{i=1}^{n}y_i
+$$
+
+Suppose a leaf contains these mango production values:
+
+$$
+[10,12,14]
+$$
+
+The prediction will be:
+
+$$
+\hat y_{\text{leaf}}=\frac{10+12+14}{3}
+$$
+
+$$
+\boxed{\hat y_{\text{leaf}}=12}
+$$
+
+This means that whenever a new observation reaches this leaf, the tree predicts 12 kg.
+
+### **B. Within-node squared error (SSE)**
+
+Now, how do we measure whether the values inside a leaf are similar?
+
+We calculate the squared differences between actual values and their mean.
+
+$$
+SSE_{\text{node}}=\sum_{i=1}^{n}(y_i-\hat y_{\text{leaf}})^2
+$$
+
+Let's calculate it:
+
+| Actual value | Leaf prediction | Squared error |
+| ------------ | --------------- | ------------- |
+| 10           | 12              | 4             |
+| 12           | 12              | 0             |
+| 14           | 12              | 4             |
+| **Total**    |                 | **8**         |
+
+Therefore:
+
+$$
+\boxed{SSE=8}
+$$
+
+A smaller SSE means the values inside the leaf are closer to their mean.
+
+### **C. How does a regression tree choose a split?**
+
+Suppose we have six observations:
+
+$$
+Y=[10,12,14,30,32,34]
+$$
+
+Initially, all six observations belong to one parent node.
+
+The mean is:
+
+$$
+\bar y=\frac{10+12+14+30+32+34}{6}=22
+$$
+
+The parent node's SSE is:
+
+$$
+SSE_{\text{parent}}= (10-22)^2+(12-22)^2+(14-22)^2
+$$
+
+$$
++(30-22)^2+(32-22)^2+(34-22)^2
+$$
+
+$$
+=144+100+64+64+100+144
+$$
+
+$$
+\boxed{SSE_{\text{parent}}=616}
+$$
+
+Now suppose the decision tree splits the observations into two groups.
+
+**Before splitting**
+
+**Parent node**
+
+# **6 observations**
+
+10, 12, 14, 30, 32, 34
+
+Mean = 22
+
+SSE = 616
+
+**After splitting**
+
+**Left child**
+
+# **3**
+
+10, 12, 14
+
+Mean = 12
+
+SSE = 8
+
+**Right child**
+
+# **3**
+
+30, 32, 34
+
+Mean = 32
+
+SSE = 8
+
+**Combined child SSE**
+
+# **16**
+
+8 + 8 = 16
+
+Notice what happened:
+
+- Parent SSE = 616.
+- Left child SSE = 8.
+- Right child SSE = 8.
+- Combined child SSE = 16.
+
+The split significantly reduced the error!
+
+$$
+\text{SSE reduction}=616-16
+$$
+
+$$
+\boxed{600}
+$$
+
+The regression tree prefers splits that minimize the combined squared error of the resulting child nodes.
+
+## **5. Classification vs Regression Trees**
+
+This is particularly important for your exam.
+
+| Concept         | Classification Tree | Regression Tree                   |
+| --------------- | ------------------- | --------------------------------- |
+| Target          | Categorical         | Numerical                         |
+| Example         | Healthy / Diseased  | Mango production in kg            |
+| Main objective  | Create pure groups  | Create groups with similar values |
+| Common criteria | Gini, Entropy       | MSE, SSE                          |
+| Leaf prediction | Majority class      | Mean value                        |
+| Split selection | Reduce impurity     | Reduce squared error              |
+
+## **6. Quick revision: of these concepts**
+
+| Concept            | Remember this                        |
+| ------------------ | ------------------------------------ |
+| Gini impurity      | Measures class mixing                |
+| Entropy            | Measures uncertainty                 |
+| Information gain   | Measures reduction in entropy        |
+| Impurity reduction | Measures improvement after splitting |
+| Regression SSE     | Measures squared error within a node |
 
 ### 3.5 Confusion matrix and classification metrics
 
@@ -1051,7 +1734,6 @@ print("Accuracy on test set: {:.3f}".format(
 `max_depth=4` means that the tree cannot grow beyond the specified depth. The tree is therefore prevented from making an unlimited number of successive decisions.
 
 The intended lesson is that restricting depth can reduce overfitting. A shallower tree may have lower training accuracy but can perform better on unseen data.
-
 
 ---
 
@@ -1448,7 +2130,6 @@ Inputs beyond the training range reach an outer leaf, whose prediction is based 
 The normalized feature importances sum to 1.
 
 ---
-
 
 # Lecture 21 — Ensemble Methods: Random Forest and Gradient Boosting Machines (GBM)
 
@@ -2122,6 +2803,10 @@ The slides show an SVM fitted to the two-dimensional `forge` dataset:
 - larger outlined points are the support vectors;
 - these support vectors are the observations that help define the boundary.
 
+![Linear SVM separating two classes with margins and support vectors](images/svm-margin.svg)
+
+*Figure: A simplified linear SVM illustration; the outlined points are support vectors.*
+
 The key point is that the boundary depends especially on the support vectors, not equally on every training observation.
 
 ---
@@ -2456,6 +3141,10 @@ Some useful values:
 | 0 | 0.500 | Equal class probabilities |
 | 1 | 0.731 | Above 0.5 |
 | 2 | 0.881 | High positive-class probability |
+
+![Logistic sigmoid curve mapping scores to probabilities](images/logistic-sigmoid.svg)
+
+*Figure: The sigmoid maps any real-valued score to a probability between 0 and 1.*
 
 ### 2.4 Classification threshold
 
@@ -2987,7 +3676,6 @@ Logistic Regression models probabilities using logistic loss; LinearSVC uses a m
 
 ---
 
-
 # Lecture 24: Unsupervised Learning and Preprocessing
 
 ## Lecture overview
@@ -3006,7 +3694,7 @@ functions such as binary and categorical cross-entropy, and evaluation
 measures. Classification topics included confusion matrices, precision,
 recall, F1-score, ROC and AUC, with breast-cancer binary classification
 and Iris multiclass classification examples. Regression topics included
-RMSE and (R^2), with examples involving computer-memory (RAM) prices
+RMSE and $R^2$, with examples involving computer-memory (RAM) prices
 and Boston house prices. Linear Regression, Linear SVM, SVM parameter
 tuning, model strengths, weaknesses and parameters were also reviewed.
 
@@ -3021,7 +3709,7 @@ receives input data and attempts to discover useful structure, patterns,
 relationships or representations within it.
 
 In supervised learning, examples are provided as input-output pairs
-((X,y)). In unsupervised learning, the algorithm is given (X) only.
+$(X,y)$. In unsupervised learning, the algorithm is given $X$ only.
 
 -   **Supervised learning:** learn a mapping from input features to
     known labels or values.
@@ -3041,11 +3729,13 @@ were not supplied as training labels.
 
 Let the dataset be:
 
-$$ X={x_1,x_2,\ldots,x_n} $$
+$$
+X={x_1,x_2,\ldots,x_n}
+$$
 
-where each (x_i) is a data sample described by features. An unsupervised
-algorithm learns a structure or transformation from (X), rather than
-learning from known target values (y_i).
+where each $x_i$ is a data sample described by features. An unsupervised
+algorithm learns a structure or transformation from $X$, rather than
+learning from known target values $y_i$.
 
 **Key point:** absence of labels does not mean absence of learning. It
 means that the algorithm must find patterns without being told the
@@ -3081,7 +3771,9 @@ computational complexity.
 If the original data has (d) features and the reduced data has (k)
 features, then:
 
-$$ k<d $$
+$$
+k<d
+$$
 
 For example:
 
@@ -3226,7 +3918,9 @@ can be affected by these differences.
 
 For example, in a distance-based calculation:
 
-$$ d(x,z)=\sqrt{(x_1-z_1)^2+(x_2-z_2)^2} $$
+$$
+d(x,z)=\sqrt{(x_1-z_1)^2+(x_2-z_2)^2}
+$$
 
 a feature with a much larger numerical range can contribute much more to
 the distance. Scaling helps put features on comparable scales.
@@ -3242,12 +3936,14 @@ learned from the training data.
 
 #### Equation
 
-For a feature (x):
+For a feature $x$:
 
-$$ z=\frac{x-\mu}{\sigma} $$
+$$
+z=\frac{x-\mu}{\sigma}
+$$
 
-where: - (x) = original feature value. - (\mu) = mean of that
-feature. - (\sigma) = standard deviation of that feature. - (z)
+where: - $x$ = original feature value. - $\mu$ = mean of that
+feature. - $\sigma$ = standard deviation of that feature. - $z$
 = standardized value.
 
 The transformation subtracts the mean and divides by the standard
@@ -3257,11 +3953,15 @@ deviation.
 
 Suppose a feature has:
 
-$$ \mu=50,\qquad \sigma=10 $$
+$$
+\mu=50,\qquad \sigma=10
+$$
 
-For an observation (x=70):
+For an observation $x=70$:
 
-$$ z=\frac{70-50}{10}=2 $$
+$$
+z=\frac{70-50}{10}=2
+$$
 
 The standardized value is 2, meaning that the observation is two
 standard deviations above the mean.
@@ -3287,11 +3987,13 @@ It is useful when data contains outliers.
 
 A common robust-scaling transformation is:
 
-$$ x_{\text{scaled}}=
-\frac{x-\text{Median}(X)}{Q_3-Q_1} $$
+$$
+x_{\text{scaled}}=
+\frac{x-\text{Median}(X)}{Q_3-Q_1}
+$$
 
-where: - (Q_1) = first quartile (25th percentile). - (Q_3) = third
-quartile (75th percentile). - (Q_3-Q_1) = interquartile range (IQR).
+where: - $Q_1$ = first quartile (25th percentile). - $Q_3$ = third
+quartile (75th percentile). - $Q_3-Q_1$ = interquartile range (IQR).
 
 The median is subtracted, and the result is divided by the IQR.
 
@@ -3299,15 +4001,21 @@ The median is subtracted, and the result is divided by the IQR.
 
 Suppose:
 
-$$ \text{Median}=50,\quad Q_1=40,\quad Q_3=60 $$
+$$
+\text{Median}=50,\quad Q_1=40,\quad Q_3=60
+$$
 
 Then:
 
-$$ IQR=60-40=20 $$
+$$
+IQR=60-40=20
+$$
 
-For (x=70):
+For $x=70$:
 
-$$ x_{\text{scaled}}=\frac{70-50}{20}=1 $$
+$$
+x_{\text{scaled}}=\frac{70-50}{20}=1
+$$
 
 #### Why is it robust?
 
@@ -3327,19 +4035,23 @@ training values become 0 and 1, respectively, by default.
 
 #### Equation
 
-$$ x_{\text{scaled}}=
-\frac{x-x_{\min}}{x_{\max}-x_{\min}} $$
+$$
+x_{\text{scaled}}=
+\frac{x-x_{\min}}{x_{\max}-x_{\min}}
+$$
 
-where: - (x) = original value. - (x_{\min}) = minimum value of
-the feature. - (x_{\max}) = maximum value of the feature.
+where: - $x$ = original value. - $x_{\min}$ = minimum value of
+the feature. - $x_{\max}$ = maximum value of the feature.
 
 #### Example
 
 Suppose the feature values range from 10 to 50, and an observation is
 30.
 
-$$ x_{\text{scaled}}=\frac{30-10}{50-10}
-=\frac{20}{40}=0.5 $$
+$$
+x_{\text{scaled}}=\frac{30-10}{50-10}
+=\frac{20}{40}=0.5
+$$
 
 The transformed value is 0.5.
 
@@ -3593,7 +4305,9 @@ Scaled test set accuracy: 0.97
 
 The difference is:
 
-$$ 0.97-0.63=0.34 $$
+$$
+0.97-0.63=0.34
+$$
 
 That is an improvement of 34 percentage points in the reported test
 accuracy.
@@ -3664,7 +4378,9 @@ important variation using fewer numbers.
 
 For example:
 
-$$ 1000\text{ original features}\longrightarrow100\text{ extracted features} $$
+$$
+1000\text{ original features}\longrightarrow100\text{ extracted features}
+$$
 
 This can reduce storage and computational requirements.
 
@@ -3746,16 +4462,22 @@ varies most.
 
 PCA finds new axes that better describe the variation in the data.
 
+![PCA illustration showing the first and second principal components](images/pca-components.svg)
+
+*Figure: PC1 follows the greatest spread in the centered data; PC2 is orthogonal and captures remaining variance.*
+
 ### 3.2 Centering the data
 
 Before finding the principal components, PCA subtracts the mean of each
 feature. This centers the data around zero.
 
-For a feature (x):
+For a feature $x$:
 
-$$ x_{\text{centered}}=x-\mu $$
+$$
+x_{\text{centered}}=x-\mu
+$$
 
-For a data matrix (X), the mean of each column is subtracted from that
+For a data matrix $X$, the mean of each column is subtracted from that
 column.
 
 After centering, each feature has mean approximately zero.
@@ -3823,10 +4545,12 @@ eigenvalues describe the variance along those directions.
 
 The mathematical relationship is:
 
-$$ C v=\lambda v $$
+$$
+C v=\lambda v
+$$
 
-where: - (C) = covariance matrix. - (v) = eigenvector (a
-principal-component direction). - (\lambda) = eigenvalue
+where: - $C$ = covariance matrix. - $v$ = eigenvector (a
+principal-component direction). - $\lambda$ = eigenvalue
 (variance associated with that direction).
 
 The eigenvector with the largest eigenvalue gives the first principal
@@ -3843,14 +4567,18 @@ $$
 
 The proportion of total variance explained by component (i) is:
 
-$$ \text{Explained Variance Ratio}_i =
-\frac{\lambda_i}{\sum_{j=1}^{d}\lambda_j} $$
+$$
+\text{Explained Variance Ratio}_i =
+\frac{\lambda_i}{\sum_{j=1}^{d}\lambda_j}
+$$
 
 For the first (k) components, the cumulative explained variance is:
 
-$$ \text{Cumulative Explained Variance} =
+$$
+\text{Cumulative Explained Variance} =
 \frac{\sum_{i=1}^{k}\lambda_i}
-{\sum_{j=1}^{d}\lambda_j} $$
+{\sum_{j=1}^{d}\lambda_j}
+$$
 
 This helps decide how many components to retain.
 
@@ -3864,19 +4592,29 @@ $$
 
 Total variance:
 
-$$ 6+3+1=10 $$
+$$
+6+3+1=10
+$$
 
 Explained variance ratios:
 
-$$ PC1=\frac{6}{10}=60% $$
+$$
+PC1=\frac{6}{10}=60%
+$$
 
-$$ PC2=\frac{3}{10}=30% $$
+$$
+PC2=\frac{3}{10}=30%
+$$
 
-$$ PC3=\frac{1}{10}=10% $$
+$$
+PC3=\frac{1}{10}=10%
+$$
 
 Keeping the first two components retains:
 
-$$ 60%+30%=90% $$
+$$
+60%+30%=90%
+$$
 
 of the total variance. This illustrates why selecting a subset of
 principal components can provide a compact representation while
@@ -3956,7 +4694,9 @@ has unit variance.
 
 Conceptually, each feature is transformed as:
 
-$$ z=\frac{x-\mu}{\sigma} $$
+$$
+z=\frac{x-\mu}{\sigma}
+$$
 
 In scikit-learn:
 
@@ -4077,13 +4817,17 @@ representation.
 Images often contain a very large number of pixel values. A grayscale
 image of height (h) and width (w) has:
 
-$$ h\times w $$
+$$
+h\times w
+$$
 
 pixel values.
 
 For example, an image of size (100\times100) has:
 
-$$ 100\times100=10,000 $$
+$$
+100\times100=10,000
+$$
 
 pixel features.
 
@@ -4194,11 +4938,15 @@ X_people = X_people / 255.
 
 The formula is:
 
-$$ x_{\text{scaled}}=\frac{x}{255} $$
+$$
+x_{\text{scaled}}=\frac{x}{255}
+$$
 
 For example:
 
-$$ \frac{128}{255}\approx0.502 $$
+$$
+\frac{128}{255}\approx0.502
+$$
 
 This places pixel values in a smaller numerical range and improves
 numerical stability for the example.
@@ -4353,13 +5101,16 @@ That is approximately 35.7%.
 
 Improvement:
 
-$$ 35.7%-26.6%=9.1 $$
+$$
+35.7%-26.6%=9.1
+$$
 
 The accuracy improves by **9.1 percentage points**.
 
 Relative improvement compared with the original accuracy:
 
-$$ \frac{35.7-26.6}{26.6}\times100 \approx34.2%
+$$
+\frac{35.7-26.6}{26.6}\times100 \approx34.2%
 $$
 
 The lecture's conclusion is that PCA provides a better representation
@@ -4454,41 +5205,56 @@ classifier.
 
 **StandardScaler**
 
-$$ z=\frac{x-\mu}{\sigma} $$
+$$
+z=\frac{x-\mu}{\sigma}
+$$
 
 **RobustScaler**
 
-$$ x_{\text{scaled}}=
-\frac{x-\operatorname{Median}(X)}{Q_3-Q_1} $$
+$$
+x_{\text{scaled}}=
+\frac{x-\operatorname{Median}(X)}{Q_3-Q_1}
+$$
 
 **MinMaxScaler**
 
-$$ x_{\text{scaled}}=
-\frac{x-x_{\min}}{x_{\max}-x_{\min}} $$
+$$
+x_{\text{scaled}}=
+\frac{x-x_{\min}}{x_{\max}-x_{\min}}
+$$
 
 ## PCA equations
 
 **Centering**
 
-$$ X_{\text{centered}}=X-\mu $$
+$$
+X_{\text{centered}}=X-\mu
+$$
 
 **Covariance**
 
-$$ \operatorname{Cov}(X_1,X_2)= \frac{1}{n-1}
+$$
+\operatorname{Cov}(X_1,X_2)= \frac{1}{n-1}
 \sum_{i=1}^{n}
-(x_{i1}-\bar{x}_1)(x_{i2}-\bar{x}_2) $$
+(x_{i1}-\bar{x}_1)(x_{i2}-\bar{x}_2)
+$$
 
 **Eigenvalue equation**
 
-$$ Cv=\lambda v $$
+$$
+Cv=\lambda v
+$$
 
 **Explained variance ratio**
 
-$$ EVR_i=\frac{\lambda_i}{\sum_j\lambda_j} $$
+$$
+EVR_i=\frac{\lambda_i}{\sum_j\lambda_j}
+$$
 
 **Cumulative explained variance for (k) components**
 
-$$ CEV_k=\frac{\sum_{i=1}^{k}\lambda_i}{\sum_{j=1}^{d}\lambda_j}
+$$
+CEV_k=\frac{\sum_{i=1}^{k}\lambda_i}{\sum_{j=1}^{d}\lambda_j}
 $$
 
 ## Results to remember from the slides
